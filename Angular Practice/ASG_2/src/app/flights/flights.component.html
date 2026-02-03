@@ -1,0 +1,114 @@
+
+<!-- src/app/flights/flights.component.html -->
+<h2>Flight Management</h2>
+
+<div class="toolbar">
+  <button (click)="load()">View all flights</button>
+  <button (click)="toggleAdd()">{{ showAdd ? 'Close' : 'Add new flight' }}</button>
+</div>
+
+<!-- Filters -->
+<div class="filters">
+  <label>Sort by:
+    <select [(ngModel)]="sort.by">
+      <option value="ticketPrice">Price</option>
+      <option value="departureTime">Departure Time</option>
+      <option value="flightNumber">Flight No</option>
+      <option value="airline">Airline</option>
+    </select>
+  </label>
+  <label>
+    Desc <input type="checkbox" [(ngModel)]="sort.desc" />
+  </label>
+</div>
+
+<!-- Add Form -->
+<form class="panel" *ngIf="showAdd" (ngSubmit)="addFlight()">
+  <h3>Add Flight</h3>
+  <div class="grid">
+    <label>Flight No
+      <input [(ngModel)]="newFlight.flightNumber" name="flightNumber" required />
+    </label>
+    <label>Airline
+      <input [(ngModel)]="newFlight.airline" name="airline" required />
+    </label>
+    <label>From
+      <input [(ngModel)]="newFlight.source" name="source" required />
+    </label>
+    <label>To
+      <input [(ngModel)]="newFlight.destination" name="destination" required />
+    </label>
+    <label>Departure Time
+      <input type="datetime-local" [(ngModel)]="newFlight.departureTime" name="departureTime" required />
+    </label>
+    <label>Price
+      <input type="number" min="0" [(ngModel)]="newFlight.ticketPrice" name="ticketPrice" required />
+    </label>
+    <label>Status
+      <select [(ngModel)]="newFlight.status" name="status" required>
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </label>
+  </div>
+  <div class="actions">
+    <button type="submit">Save</button>
+    <button type="button" (click)="toggleAdd()">Cancel</button>
+  </div>
+</form>
+
+<!-- Loading / Error -->
+<p *ngIf="loading">Loading…</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+
+<!-- Flights Table -->
+<div class="panel" *ngIf="!loading && flights?.length">
+  <h3>All Flights</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Flight No</th>
+        <th>Airline</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Time</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      
+<tr *ngFor="let f of flights
+              | orderBy: sort.by : sort.desc"
+    [class.row-delayed]="f.status === 'Delayed'"
+    [class.row-cancelled]="f.status === 'Cancelled'">
+
+        <td>{{ f.flightNumber }}</td>
+        <td><a (click)="search.source=''; search.destination=''">{{ f.airline | uppercase }}</a></td>
+        <td><a (click)="search.source = f.source">{{ f.source | uppercase }}</a></td>
+        <td><a (click)="search.destination = f.destination">{{ f.destination | uppercase }}</a></td>
+
+        <!-- date pipe -->
+        <td>{{ f.departureTime | date:'hh:mm a' }}</td>
+
+        <!-- currency pipe (INR) -->
+        <td>{{ f.ticketPrice | currency:'INR':'symbol' }}</td>
+
+        <!-- update status inline -->
+        <td>
+          <select [(ngModel)]="f.status">
+            <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+          </select>
+        </td>
+
+        <td class="nowrap">
+          <button (click)="updateFlight(f)">Save</button>
+          <button class="danger" (click)="deleteFlight(f.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p *ngIf="!loading && !flights?.length">No flights found.</p>

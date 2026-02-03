@@ -1,0 +1,22 @@
+
+.admin-nav {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-nav a {
+  text-decoration: none;
+  color: #334155;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.admin-nav a.active {
+  background-color: #22c55e;
+  color: white;
+}
+
+.admin-content {
+  padding-top: 1rem;
+}

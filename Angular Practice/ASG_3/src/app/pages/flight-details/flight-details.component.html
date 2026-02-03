@@ -1,0 +1,16 @@
+
+<h2>Flight Details</h2>
+
+<ng-container *ngIf="flight; else notFound">
+  <p><strong>Flight No:</strong> {{ flight.flightNo }}</p>
+  <p><strong>From:</strong> {{ flight.from }}</p>
+  <p><strong>To:</strong> {{ flight.to }}</p>
+  <p><strong>Departure:</strong> {{ flight.depart | date:'medium' }}</p>
+  <p><strong>Arrival:</strong> {{ flight.arrive | date:'medium' }}</p>
+</ng-container>
+
+<ng-template #notFound>
+  <p>Flight with ID <strong>{{ flightId }}</strong> was not found.</p>
+</ng-template>
+
+<button (click)="backToList()">Back to Flights</button>

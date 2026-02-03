@@ -1,0 +1,17 @@
+
+<h2>Admin Dashboard</h2>
+
+<nav class="admin-nav">
+  <!-- Relative links to child routes -->
+  <a routerLink="add-flight" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    Add Flight
+  </a>
+  <a routerLink="manage-flights" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    Manage Flights
+  </a>
+</nav>
+
+<section class="admin-content">
+  <!-- Child routes render here -->
+  <router-outlet></router-outlet>
+</section>

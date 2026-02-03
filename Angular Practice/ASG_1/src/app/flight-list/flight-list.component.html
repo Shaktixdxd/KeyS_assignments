@@ -1,0 +1,51 @@
+
+<section class="flight-list">
+  <h2>Available Flights</h2>
+
+ 
+  <p *ngIf="flights.length === 0" class="empty">No flights available at the moment.</p>
+
+  
+  <table *ngIf="flights.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>Flight #</th>
+        <th>Source</th>
+        <th>Destination</th>
+        <th>Departure</th>
+        <th>Status</th>
+        <th><!-- Message (conditional) --></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of flights">
+        <td>{{ f.flightNumber }}</td>
+        <td>{{ f.source }}</td>
+        <td>{{ f.destination }}</td>
+        <td>{{ f.departureTime }}</td>
+        <td>
+         
+          <span
+            [ngClass]="{
+              'status-on-time': f.status === 'On Time',
+              'status-delayed': f.status === 'Delayed',
+              'status-cancelled': f.status === 'Cancelled'
+            }"
+          >
+            {{ f.status }}
+          </span>
+        </td>
+
+       
+        <td>
+          <span *ngIf="f.status !== 'On Time'">
+            {{ statusMessage(f.status) }}
+          </span>
+          <span *ngIf="f.status==='On Time'">
+             {{ statusMessage(f.status) }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

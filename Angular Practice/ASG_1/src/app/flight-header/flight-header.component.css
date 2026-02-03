@@ -1,0 +1,11 @@
+
+.header {
+  padding: 16px 12px;
+  background: #0b5ed7; /* bootstrap primary-like */
+  color: #fff;
+}
+.tagline {
+  margin: 4px 0 0;
+  font-style: italic;
+  opacity: 0.9;
+}

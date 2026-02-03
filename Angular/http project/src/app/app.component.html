@@ -1,0 +1,29 @@
+<h2>products</h2>
+<div style="padding:20px;">
+  <button (click)="getallproduct()">Get products</button>
+   <button (click)="addproduct()">post products</button>
+    <button (click)="updateproduct()">put products</button>
+     <button (click)="deleteproduct()">delete products</button>
+
+  <select [(ngModel)]="selectedcategory">
+    <option value ="ALL">--ALL--</option>
+    <option value ="Electronic">Electronic</option>
+    <option value ="books">books</option>
+    <option value ="clothing">clothing</option>
+  </select>
+  <select [(ngModel)] = "sortoption">
+    <option value=""> -- Sort By -- </option>
+    <option value="priceAsc"> Price: Low to High </option>
+    <option value="priceDesc"> Price: High to Low </option>
+    <option value="nameAsc"> Name: A-Z</option>
+    <option value="nameDesc"> Name: Z-A</option>
+  </select>
+<div *ngIf="products.length">
+  <h3>products:</h3>
+  <ul>
+    <li *ngFor="let product of products| productCategory:selectedcategory|productsort:sortoption">
+      {{product.name}}- INR. {{product.price|currency:'USD'}}
+    </li>
+  </ul>
+</div>
+</div>

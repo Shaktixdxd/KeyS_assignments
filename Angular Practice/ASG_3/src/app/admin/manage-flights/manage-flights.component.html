@@ -1,0 +1,22 @@
+
+<h3>Manage Flights</h3>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Flight No</th><th>From</th><th>To</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let f of flights">
+      <td>{{ f.id }}</td>
+      <td>{{ f.flightNo }}</td>
+      <td>{{ f.from }}</td>
+      <td>{{ f.to }}</td>
+      <td>
+        <!-- example: open details route -->
+        <a [routerLink]="['/flights', f.id]">View</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+``

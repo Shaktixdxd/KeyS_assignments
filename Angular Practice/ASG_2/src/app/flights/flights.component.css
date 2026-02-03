@@ -1,0 +1,14 @@
+
+h2 { margin: 8px 0 12px; }
+.toolbar, .filters { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.panel { border: 1px solid #ddd; padding: 12px; border-radius: 8px; margin-top: 12px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 12px; }
+.actions { margin-top: 8px; display: flex; gap: 8px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { border-bottom: 1px solid #eee; padding: 8px 6px; }
+.table th { text-align: left; background: #fafafa; }
+.nowrap { white-space: nowrap; }
+.error { color: #b00020; }
+button.danger { background: #ffecec; border: 1px solid #ffb3b3; }
+.row-delayed { background: #fff8e6; }
+.row-cancelled { background: #fdeaea; }

@@ -1,0 +1,34 @@
+{
+  "flights": [
+    {
+      "id": "2",
+      "flightNumber": "BA202",
+      "airline": "Emirates",
+      "source": "DXB",
+      "destination": "NYC",
+      "departureTime": "2026-01-21T05:45:00.000Z",
+      "ticketPrice": 85000,
+      "status": "Delayed"
+    },
+    {
+      "id": "72b6",
+      "flightNumber": "abcd",
+      "airline": "jigar jat",
+      "source": "delhi",
+      "destination": "ahemdabad",
+      "departureTime": "2026-01-13T14:39:00.000Z",
+      "ticketPrice": 800,
+      "status": "On Time"
+    },
+    {
+      "id": "fe97",
+      "flightNumber": "6",
+      "airline": "EMIRATES",
+      "source": "nyc",
+      "destination": "ahmedabad",
+      "departureTime": "2026-01-14T11:07:00.000Z",
+      "ticketPrice": 900,
+      "status": "Delayed"
+    }
+  ]
+}

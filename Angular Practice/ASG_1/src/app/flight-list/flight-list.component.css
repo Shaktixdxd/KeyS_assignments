@@ -1,0 +1,38 @@
+
+.flight-list {
+  padding: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.table th, .table td {
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.table thead {
+  background: #f4f6f8;
+}
+
+.status-on-time {
+  color: #198754; /* green */
+  font-weight: 600;
+}
+.status-delayed {
+  color: #fd7e14; /* orange */
+  font-weight: 600;
+}
+.status-cancelled {
+  color: #dc3545; /* red */
+  font-weight: 600;
+}
+
+.empty {
+  padding: 8px 0;
+  color: #6c757d;
+}

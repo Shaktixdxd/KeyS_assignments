@@ -1,0 +1,16 @@
+
+<h2>All Flights</h2>
+
+<ul class="flight-list">
+  <li *ngFor="let flight of flights">
+    <div class="row">
+      <div>
+        <strong>{{ flight.flightNo }}</strong> • {{ flight.from }} → {{ flight.to }}
+      </div>
+      <div>
+        <!-- Dynamic route link: /flights/:id -->
+        <a [routerLink]="['/flights', flight.id]">View Details</a>
+      </div>
+    </div>
+  </li>
+</ul>

@@ -1,0 +1,17 @@
+
+<nav class="nav">
+  <a routerLink="/home"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">Home</a>
+
+  <a routerLink="/flights"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">Flights</a>
+
+  <a routerLink="/admin"
+     routerLinkActive="active">Admin</a>
+</nav>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

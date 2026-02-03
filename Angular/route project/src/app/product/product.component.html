@@ -1,0 +1,12 @@
+
+<h2>Product {{ productId }}</h2>
+
+<nav class="tabs">
+  <!-- Use relative links (no leading slash) since these are child routes -->
+  <a routerLink="overview" routerLinkActive="active">Overview</a>
+  <a routerLink="specs" routerLinkActive="active">Specs</a>
+  <a routerLink="review" routerLinkActive="active">Reviews</a>
+</nav>
+
+<!-- Child views will render here -->
+<router-outlet></router-outlet>

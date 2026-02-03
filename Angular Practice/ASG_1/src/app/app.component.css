@@ -1,0 +1,12 @@
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.app-title {
+  margin-bottom: 12px;
+  border-bottom: 2px solid #eaeaea;
+  padding-bottom: 8px;
+}

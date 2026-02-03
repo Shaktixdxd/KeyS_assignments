@@ -1,0 +1,73 @@
+<h2> This is my Task item component </h2>
+<h2 [ngClass]="{'firstTitle':title === 'Module-3'}">
+    {{title}}
+</h2>
+<h3>{{description}}</h3>
+<h3>{{city}}</h3>
+ 
+<!-- if-else part below-->
+<div *ngIf="isShow; else ifNoShow">
+   This part of code will execute if the isShow is true
+</div>
+ 
+<ng-template #ifNoShow>
+    This part of code will execute if the isShow is false
+</ng-template>
+<!--ngfor directives-->
+<div>
+    <div>
+        {{ movie_title}}
+    </div>
+    <div>
+        <table class="table" border="1">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>director</th>
+                    <th>cast</th>
+                    <th>release</th>
+            </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let movie of movies">
+                    <td>{{movie.title}}</td>
+                    <td>{{movie.director}}</td>
+                     <td>{{movie.cast}}</td>
+                      <td>{{movie.releaseDate}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!--switch case below-->
+<div [ngSwitch]="role">
+    <p *ngSwitchCase="'admin'">Admin</p>
+    <p *ngSwitchCase="'normal'">Normal</p>
+    <p *ngSwitchCase="'genereal'">general</p>
+    <p *ngSwitchDefault>default</p>
+</div>
+
+<!--below are the attribute directive-->
+<!-- below are the attribute directives-->
+   <div>
+    <h2> Shopping website</h2>
+ 
+    <div>
+        <div [ngClass]="{'highlight':isHighlighted, 'italic':isItalic}">
+           This is the  shooping website page for my [ngClass]
+        </div>
+ 
+        <div [ngStyle]="{'color':textColor, 'font-size':fontSize +'px'}">
+           Second div showing the [ngStyle]
+        </div>
+ 
+        <div [ngClass]="{'active':isActive, 'disables': isDisabled}">
+           <button type="button" value="Login"> Login </button>
+        </div>
+ 
+            <input type="text" [(ngModel)]="username">
+            <p> Hello, {{username}}</p>
+     
+    </div>
+   </div>

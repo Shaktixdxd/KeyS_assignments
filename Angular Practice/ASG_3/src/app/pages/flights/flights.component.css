@@ -1,0 +1,15 @@
+
+.flight-list {
+  list-style: none;
+  padding: 0;
+}
+
+.flight-list li {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+}
